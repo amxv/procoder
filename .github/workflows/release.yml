@@ -50,9 +50,6 @@ jobs:
         include:
           - binary_kind: cli
             goos: darwin
-            goarch: amd64
-          - binary_kind: cli
-            goos: darwin
             goarch: arm64
           - binary_kind: cli
             goos: linux

@@ -22,8 +22,8 @@ test("buildInstallPlan uses the host procoder asset and packaged helper asset", 
     rootDir
   });
 
-  assert.deepEqual(plan.hostTarget, { goos: "darwin", goarch: "amd64" });
-  assert.equal(plan.cli.assetName, `${cliName}_darwin_amd64`);
+  assert.deepEqual(plan.hostTarget, { goos: "darwin", goarch: "arm64" });
+  assert.equal(plan.cli.assetName, `${cliName}_darwin_arm64`);
   assert.equal(plan.cli.destination, path.join(rootDir, "bin", `${cliName}-bin`));
   assert.equal(plan.helper.assetName, helperAssetName);
   assert.equal(plan.helper.destination, path.join(rootDir, "bin", helperAssetName));

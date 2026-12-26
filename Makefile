@@ -28,7 +28,7 @@ help:
 	@echo "  make check        - fmt + test + vet + lint"
 	@echo "  make build        - build local binary to dist/procoder"
 	@echo "  make build-helper - build the linux/amd64 procoder-return helper asset"
-	@echo "  make build-all    - build release binaries for 5 target platforms plus helper asset"
+	@echo "  make build-all    - build release binaries for 4 target platforms plus helper asset"
 	@echo "  make install-local - install CLI and helper to ~/.local/bin"
 	@echo "  make clean        - remove dist artifacts"
 	@echo "  make release-tag  - create and push git tag (requires VERSION=x.y.z)"
@@ -58,7 +58,7 @@ build-helper:
 
 build-all: build-helper
 	@mkdir -p $(DIST_DIR)
-	@for target in "darwin amd64" "darwin arm64" "linux amd64" "linux arm64" "windows amd64"; do \
+	@for target in "darwin arm64" "linux amd64" "linux arm64" "windows amd64"; do \
 		set -- $$target; \
 		GOOS=$$1; GOARCH=$$2; \
 		EXT=""; \

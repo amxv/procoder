@@ -37,9 +37,16 @@ function parseGitHubRepo(repositoryURL) {
   };
 }
 
+// Node reports x64 when it runs under Rosetta, so ask for the chip itself.
+function isIntelMac(platform = process.platform, architecture = process.arch) {
+  return platform === "darwin" && architecture === "x64" &&
+    spawnSync("/usr/sbin/sysctl", ["-n", "hw.optional.arm64"], { encoding: "utf8" }).stdout?.trim() !== "1";
+}
+
 function resolveHostTarget(platform, arch) {
   const goos = goosMap[platform];
-  const goarch = goarchMap[arch];
+  // x64 Node on a Mac is Rosetta: main() has already stopped on Intel.
+  const goarch = platform === "darwin" && arch === "x64" ? "arm64" : goarchMap[arch];
   if (!goos || !goarch) {
     return null;
   }
@@ -98,6 +105,11 @@ function buildInstallPlan({
 }
 
 async function main() {
+  if (isIntelMac()) {
+    console.error(`${cliName} needs a Mac with Apple silicon.`);
+    process.exit(1);
+  }
+
   const plan = buildInstallPlan({ pkg, cliName });
   fs.mkdirSync(plan.binDir, { recursive: true });
 
